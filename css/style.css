@@ -10,34 +10,37 @@ body {
 
 .solar-system {
     position: relative;
-    width: 100vw;
-    min-height:100vh;
+    width: 100%;
+    /* height is set by js/gravity-well.js to fit the well */
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: visible;
-    margin-top: -50px;
-  
+    margin: 10px 0 20px;
+    isolation: isolate; /* keep planets' z-index below the popup */
 }
 
 .sun {
-    width: 80px;
-    height: 80px;
+    width: 90px;
+    height: 90px;
     background: radial-gradient(circle at 30% 30%, rgb(255, 223, 0), rgb(255, 140, 0), rgb(243, 210, 22)); /* Yellow to Orange gradient */
     border-radius: 50%;
     box-shadow: 0 0 90px 50px rgba(245, 225, 46, 0.6), /* Outer glow */
                 inset 0 0 10px rgba(255, 255, 255, 0.5), /* Inner glow */
                 0 0 10px rgba(255, 69, 0, 0.5); /* Outer shadow */
     position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
     cursor: pointer;
     z-index: 10;
 }
 
 .planet {
     position: absolute;
-    top: 50%;
+    top: 0;
     left: 0;
-    transform: translate(-50%, -50%);
+    will-change: transform; /* moved smoothly by js/gravity-well.js */
     border-radius: 50%;
     cursor: pointer;
     z-index: 1000; /* Keep planets on top */
@@ -51,79 +54,70 @@ body {
     transition: transform 0.5s ease-in-out;
 }
 
+/* Orbit wrappers no longer draw anything: orbits are drawn on the well */
 .orbit {
-    position: absolute;
-    border: 0.5px solid white;
-    border-radius: 50%;
-    z-index: 1; /* Ensure orbits stay behind planets */
-    pointer-events: none; /* Prevent orbits from blocking clicks */
-    animation: orbit-rotation linear infinite;
+    display: contents;
 }
 
-/* Orbit Sizes */
-.mercury-orbit { width: 120px; height: 120px; animation-duration: 15s; }
-.venus-orbit { width: 180px; height: 180px; animation-duration: 25s; }
-.earth-orbit { width: 250px; height: 250px; animation-duration: 32s; }
-.mars-orbit { width: 320px; height: 320px; animation-duration: 55s; }
-.jupiter-orbit { width: 420px; height: 420px; animation-duration: 70s; }
-.saturn-orbit { width: 520px; height: 520px; animation-duration: 91s; }
-.uranus-orbit { width: 620px; height: 620px; animation-duration: 128s; }
-.neptune-orbit { width: 720px; height: 720px; animation-duration: 170s; }
+/* 3D gravity well: the see-through curved sheet the Sun sinks into.
+   Drawn by js/gravity-well.js, which also places the Sun and planets on it. */
+.well {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
 
 /* Planet Colors with Satellite Images */
 .mercury { 
     background: url('../images/mercury.png') no-repeat center center / cover; /* Mercury image */
-    height: 26px;
-    width: 26px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    height: 30px;
+    width: 30px;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.15), inset 0 0 6px 1px rgba(0, 0, 0, 0.55); /* dark shaded edge so small planets look solid */
 }
 .venus { 
     background: url('../images/venus.png') no-repeat center center / cover; /* Venus image */
-    height: 28px;
-    width: 28px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    height: 42px;
+    width: 42px;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.15), inset 0 0 6px 1px rgba(0, 0, 0, 0.55); /* dark shaded edge so small planets look solid */
 }
 .earth { 
     background: url('../images/earth.png') no-repeat center center / cover; /* Earth image */
-    height: 35px;
-    width: 35px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    height: 44px;
+    width: 44px;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.15), inset 0 0 6px 1px rgba(0, 0, 0, 0.55); /* dark shaded edge so small planets look solid */
 }
 .mars { 
     background: url('../images/mars.png') no-repeat center center / cover; /* Mars image */
-    height: 30px;
-    width: 30px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    height: 34px;
+    width: 34px;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.15), inset 0 0 6px 1px rgba(0, 0, 0, 0.55); /* dark shaded edge so small planets look solid */
 }
 .jupiter { 
     background: url('../images/jupita.png') no-repeat center center / cover; /* Jupiter image */
-    height: 58px;
-    width: 59px;
+    height: 80px;
+    width: 80px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 .saturn { 
     background: url('../images/saturn.png') no-repeat center center / cover; /* Saturn image */
-    height: 66px;
-    width: 66px;
+    height: 98px;
+    width: 98px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 .uranus { 
     background: url('../images/uranus.png') no-repeat center center / cover; /* Uranus image */
-    height: 39px;
-    width: 39px;
+    height: 52px;
+    width: 52px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 .neptune { 
     background: url('../images/neptune.png') no-repeat center center / cover; /* Neptune image */
-    height: 40px;
-    width: 40px;
+    height: 50px;
+    width: 50px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-}
-
-/* Orbit Animation */
-@keyframes orbit-rotation {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
 }
 
 /* Popup Styling */
@@ -170,36 +164,7 @@ body {
     
 }
 
-/* Responsive Styles */
-@media (max-width: 1200px) {
-    .solar-system {
-        transform: scale(0.9);
-    }
-}
-
-@media (max-width: 992px) {
-    .solar-system {
-        transform: scale(0.8);
-    }
-}
-
-@media (max-width: 768px) {
-    .solar-system {
-        transform: scale(0.7);
-    }
-}
-
-@media (max-width: 576px) {
-    .solar-system {
-        transform: scale(0.6);
-    }
-}
-
-@media (max-width: 400px) {
-    .solar-system {
-        transform: scale(0.5);
-    }
-}
+/* Responsive: js/gravity-well.js scales the well to fit the screen */
 
 p.text-white{
     margin-bottom: -20px;
@@ -212,4 +177,786 @@ p.text-white{
 
 a{
     text-decoration: none;
+}
+
+/* Language menu, always in the top-right corner */
+.lang-picker {
+    position: fixed;            /* stays in the corner while scrolling */
+    top: 12px;
+    right: 12px;
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    background: rgba(15, 25, 55, 0.88);
+    border: 2px solid rgb(255, 210, 90);
+    border-radius: 28px;
+    box-shadow: 0 0 12px rgba(255, 210, 90, 0.45);
+    color: #fff;
+    direction: ltr;
+}
+
+.lang-picker label {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lang-picker select {
+    background: transparent;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 2px 4px;
+    cursor: pointer;
+    color-scheme: dark;
+    outline: none;
+}
+
+.lang-picker select option {
+    background: #0f1937;
+    color: #fff;
+}
+
+.lang-picker:hover {
+    box-shadow: 0 0 18px rgba(255, 210, 90, 0.8);
+}
+
+/* Phones: more compact button, and room above the heading so it doesn't cover it */
+@media (max-width: 576px) {
+    body {
+        margin-top: 64px;
+    }
+    .lang-picker {
+        top: 8px;
+        right: 8px;
+        padding: 3px 6px 3px 10px;
+    }
+    .lang-picker label {
+        font-size: 18px;
+    }
+    .lang-picker select {
+        font-size: 15px;
+    }
+}
+
+/* Earth's Moon (no image file, so a grey shaded ball) */
+.moon {
+    width: 11px;
+    height: 11px;
+    background: radial-gradient(circle at 35% 35%, #f2f2f2, #9a9a9a 60%, #5c5c5c);
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+}
+
+/* Pashto name under each planet, moved by js/gravity-well.js */
+.name-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+    white-space: nowrap;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 0 3px #000, 0 0 6px #000;
+    pointer-events: none;
+}
+
+.hide-names .name-tag {
+    display: none;
+}
+
+/* Time controls */
+.time-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+.time-controls .btn {
+    min-width: 34px;
+}
+
+.tc-speed {
+    min-width: 150px;
+    color: rgb(255, 220, 120);
+}
+
+.tc-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 6px;
+}
+
+.tc-label input[type="date"] {
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    padding: 1px 4px;
+    color-scheme: dark;
+}
+
+/* "Seen from the top" note under the controls */
+.view-note {
+    margin: 10px auto 0;
+    max-width: 640px;
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(190, 215, 255, 0.9);
+    position: relative;
+    z-index: 1;
+}
+
+.sim-date {
+    color: rgb(255, 220, 120);
+    margin-top: 28px;
+    margin-bottom: 0;
+    font-size: 14px;
+    direction: rtl;
+    position: relative;
+    z-index: 1;
+}
+/* ------------------------------------------------------------------ */
+/* Dwarf planets and Halley's Comet                                    */
+.pluto {
+    background: url('../images/pluto.png') no-repeat center center / cover;
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.15), inset 0 0 5px 1px rgba(0, 0, 0, 0.55);
+}
+.ceres {
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle at 35% 35%, #d9d2c5, #8a8174 60%, #4f4a42);
+}
+.halley {
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #ffffff, #bfeaff 55%, #6cc4ff);
+    box-shadow: 0 0 8px 3px rgba(170, 225, 255, 0.7);
+}
+
+/* Moon phase + seasons line under the date */
+.info-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 18px;
+    margin: 4px auto 0;
+    font-size: 13px;
+    color: rgb(225, 235, 255);
+    position: relative;
+    z-index: 1;
+}
+
+/* Learning tool buttons */
+.learn-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 8px;
+    margin-top: 18px;            /* clear gap below the time controls */
+    position: relative;
+    z-index: 1;
+}
+
+/* Key numbers under the popup text */
+.facts-table {
+    margin: 6px auto 4px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.facts-table th,
+.facts-table td {
+    padding: 2px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: start;
+}
+.facts-table th {
+    color: rgb(255, 220, 120);
+    font-weight: 600;
+}
+
+/* Panel for the learning tools */
+.learn-content {
+    width: min(94vw, 680px);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 18px 16px 14px;
+    font-size: 14px;
+}
+.learn-content h3 {
+    font-size: 20px;
+    color: rgb(255, 220, 120);
+    margin: 0 24px 12px;
+}
+.learn-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(200, 220, 255, 0.85);
+}
+.age-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+    margin-bottom: 10px;
+}
+.age-inputs input {
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    padding: 2px 6px;
+    color-scheme: dark;
+    max-width: 150px;
+}
+.learn-table {
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+.learn-table th,
+.learn-table td {
+    padding: 3px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.learn-table tr:first-child th {
+    color: rgb(255, 220, 120);
+}
+.scale-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.scale-svg {
+    width: 100%;
+    height: auto;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 6px;
+}
+.scale-label {
+    fill: #fff;
+    font-size: 12px;
+}
+.quiz-progress {
+    color: rgba(200, 220, 255, 0.85);
+    font-size: 12px;
+}
+.quiz-question {
+    font-size: 18px;
+    margin: 8px 0 14px;
+}
+.quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+.quiz-feedback {
+    min-height: 34px;
+    margin-top: 12px;
+}
+.quiz-done {
+    font-size: 20px;
+}
+.quiz-score {
+    font-size: 24px;
+    color: rgb(255, 220, 120);
+}
+
+/* ------------------------------------------------------------------ */
+/* Button style shared by the time controls and the learning tools     */
+.time-controls .btn,
+.learn-bar .btn,
+.scale-tabs .btn,
+.quiz-options .btn,
+#quiz-again,
+#quiz-next {
+    border-radius: 999px;
+    border: 1px solid rgba(150, 190, 255, 0.55);
+    background: rgba(20, 32, 70, 0.72);
+    color: #eaf1ff;
+    backdrop-filter: blur(4px);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s, border-color 0.15s;
+}
+.time-controls .btn:hover,
+.learn-bar .btn:hover,
+.scale-tabs .btn:hover,
+.quiz-options .btn:hover:not(.btn-success):not(.btn-danger),
+#quiz-again:hover,
+#quiz-next:hover {
+    background: rgba(45, 70, 140, 0.9);
+    border-color: rgb(255, 210, 90);
+    box-shadow: 0 0 10px rgba(255, 210, 90, 0.45);
+    color: #fff;
+}
+.time-controls .btn:active,
+.learn-bar .btn:active,
+.quiz-options .btn:active {
+    transform: scale(0.96);
+}
+.time-controls .btn {
+    padding: 3px 12px;
+}
+/* "Today" and the active tab stand out in gold */
+#tc-today,
+.scale-tabs .btn-warning,
+#quiz-again,
+#quiz-next {
+    border-color: rgb(255, 210, 90);
+    color: rgb(255, 220, 120);
+}
+.scale-tabs .btn-warning {
+    background: rgba(255, 210, 90, 0.2);
+}
+
+/* Learning tools: bigger, two-tone pills */
+.learn-bar .btn {
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    background: linear-gradient(135deg, rgba(40, 70, 150, 0.85), rgba(90, 50, 140, 0.85));
+    border-color: rgba(180, 200, 255, 0.6);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.learn-bar .btn:hover {
+    background: linear-gradient(135deg, rgba(60, 95, 190, 0.95), rgba(120, 70, 180, 0.95));
+}
+
+/* Quiz answers keep green / red after answering */
+.quiz-options .btn-success { background: rgba(25, 135, 84, 0.9); border-color: #4ade80; border-radius: 999px; color: #fff; }
+.quiz-options .btn-danger { background: rgba(200, 40, 60, 0.9); border-color: #f87171; border-radius: 999px; color: #fff; }
+
+/* Popups never wider than the screen */
+.popup-content {
+    width: max-content;
+    max-width: min(92vw, 720px);
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+@media (max-width: 768px) {
+    h2.text-white { font-size: 24px; }
+    .info-strip { font-size: 12px; gap: 2px 12px; }
+    .tc-speed { min-width: 0; flex-basis: 100%; order: -1; }   /* speed text on its own line */
+    .view-note { font-size: 12px; padding: 0 8px; }
+    .learn-content { padding: 16px 10px 12px; }
+    .learn-content h3 { font-size: 17px; }
+    .quiz-question { font-size: 16px; }
+}
+@media (max-width: 576px) {
+    .time-controls { gap: 5px; }
+    .time-controls .btn { padding: 2px 10px; font-size: 13px; }
+    .tc-label { font-size: 13px; margin: 0 2px; }
+    .learn-bar { gap: 6px; }
+    .learn-bar .btn { padding: 5px 11px; font-size: 12.5px; flex: 1 1 calc(50% - 6px); max-width: 220px; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .learn-table th, .learn-table td { padding: 3px 6px; font-size: 13px; }
+    .facts-table { font-size: 11.5px; }
+    .facts-table th, .facts-table td { padding: 2px 6px; }
+    .popup-content { font-size: 12.5px; }
+}
+
+/* True-scale view: wide panel, space-style drawing */
+.learn-content.wide {
+    width: min(96vw, 1060px);
+    max-width: min(96vw, 1060px);   /* overrides the normal popup width cap */
+}
+.scale-view {
+    overflow-x: auto;                 /* phones: scroll sideways instead of tiny text */
+    border-radius: 10px;
+}
+.scale-view .scale-svg {
+    min-width: 720px;
+    background: none;
+    border-radius: 10px;
+    display: block;
+}
+.sp-name {
+    fill: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, 0.6);
+    stroke-width: 3px;
+}
+.sp-sub {
+    fill: rgb(190, 215, 255);
+    font-size: 12px;
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, 0.6);
+    stroke-width: 3px;
+}
+.sp-zoom {
+    fill: rgb(255, 220, 120);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Tablets and phones: the language button scrolls away with the page
+   (pinned, it would cover the controls), with room kept above the heading */
+@media (max-width: 768px) {
+    body {
+        margin-top: 70px;
+    }
+    .lang-picker {
+        position: absolute;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyboard focus: a clear gold ring on planets, buttons and × marks   */
+.planet:focus-visible,
+.sun:focus-visible,
+.close:focus-visible,
+.btn:focus-visible,
+.lang-picker select:focus-visible {
+    outline: 3px solid rgb(255, 210, 90);
+    outline-offset: 3px;
+}
+.close { border-radius: 4px; }
+
+/* Read-aloud button in the planet popup */
+.listen-btn {
+    border-radius: 999px;
+    border: 1px solid rgb(255, 210, 90);
+    color: rgb(255, 220, 120);
+    background: rgba(20, 32, 70, 0.72);
+    margin-bottom: 4px;
+}
+.listen-btn:hover { background: rgba(45, 70, 140, 0.9); color: #fff; }
+
+/* Small planet pictures in tables */
+.mini-planet {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-inline-end: 6px;
+}
+.panel-date { color: rgb(255, 220, 120); margin-bottom: 8px; }
+.sky-table th { text-align: start; white-space: nowrap; }
+.sky-table td { text-align: start; }
+.sky-on td { color: #9ff0b5; }
+.sky-off td { color: rgba(200, 210, 230, 0.55); }
+
+/* Eclipses */
+.eclipse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.eclipse-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(150, 190, 255, 0.25);
+    border-radius: 10px;
+    padding: 10px;
+}
+.eclipse-card h4 { font-size: 16px; color: rgb(255, 220, 120); margin: 8px 0; }
+.eclipse-card ul { list-style: none; padding: 0; margin: 0 0 6px; }
+.eclipse-card li { padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.eclipse-svg { width: 100%; height: auto; background: #070b1c; border-radius: 8px; }
+.ec-type { font-size: 12px; padding: 1px 8px; border-radius: 999px; margin-inline-start: 6px; }
+.ec-total { background: rgba(255, 90, 60, 0.25); color: #ffb4a3; }
+.ec-annular { background: rgba(255, 200, 60, 0.25); color: #ffe08a; }
+.ec-partial { background: rgba(150, 190, 255, 0.2); color: #cfe0ff; }
+
+/* Compare two worlds */
+.cmp-head {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+}
+.cmp-select {
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 1px solid rgba(255, 210, 90, 0.8);
+    border-radius: 999px;
+    padding: 3px 10px;
+    color-scheme: dark;
+}
+.cmp-pic { height: 140px; display: flex; align-items: center; justify-content: center; }
+.cmp-ball {
+    display: inline-block;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6), 0 0 12px rgba(150, 190, 255, 0.25);
+}
+.moon-ball { background: radial-gradient(circle at 35% 35%, #f2f2f2, #9a9a9a 60%, #5c5c5c); }
+.cmp-vs { font-size: 22px; font-weight: 800; color: rgb(255, 210, 90); }
+.cmp-table th { color: rgb(255, 220, 120); font-weight: 600; text-align: center; font-size: 12.5px; }
+.cmp-table td { text-align: center; }
+
+/* Seasons */
+.seasons-svg { min-width: 560px; }
+.seasons-text { margin-top: 12px; line-height: 1.6; }
+
+/* Share */
+.share-qr {
+    width: 220px;
+    max-width: 70vw;
+    border-radius: 12px;
+    border: 6px solid #fff;
+    margin: 6px auto;
+    display: block;
+}
+.share-url { font-weight: 600; color: rgb(190, 215, 255); word-break: break-all; }
+.share-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 576px) {
+    .eclipse-grid { grid-template-columns: 1fr; }
+    .cmp-head { gap: 8px; }
+    .cmp-pic { height: 136px; }
+}
+/* The sky table has no header row, so its first planet stays white */
+.sky-table tr:first-child th { color: #fff; }
+
+/* Tonight's sky: "use my location" */
+.sky-loc { margin: 12px 0 4px; }
+.sky-local { font-size: 12px; color: rgb(255, 220, 120); margin-top: 2px; }
+.sky-off .sky-local { color: rgba(255, 220, 120, 0.6); }
+.link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: rgb(134, 230, 243);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tool buttons: full label on wide screens                            */
+.lb-icon,
+.lb-short,
+.explore-row {
+    display: none;
+}
+
+/* Phones and small tablets: compact controls, tools folded into "Explore" */
+@media (max-width: 768px) {
+    /* One tidy row of time controls; "Pick a date:" text and the word on
+       Play/Pause are hidden, the speed sits on its own small line above */
+    .time-controls { gap: 6px; }
+    .time-controls .hide-sm,
+    .tc-label > span[data-i18n="pickDate"] { display: none; }
+    .tc-speed { font-size: 12px; }
+    .time-controls .btn { min-width: 38px; height: 34px; padding: 2px 10px; }
+    .tc-label { margin: 0; }
+    .tc-label input[type="date"] { height: 34px; padding: 2px 6px; }
+
+    /* Explore + ⓘ row */
+    .explore-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+        position: relative;
+        z-index: 1;
+    }
+    .explore-btn,
+    .note-btn {
+        border-radius: 999px;
+        color: #fff;
+        font-weight: 600;
+        border: 1px solid rgba(180, 200, 255, 0.6);
+        background: linear-gradient(135deg, rgba(40, 70, 150, 0.85), rgba(90, 50, 140, 0.85));
+    }
+    .explore-btn { padding: 6px 22px; }
+    .note-btn { width: 38px; height: 38px; padding: 0; font-size: 18px; }
+    .explore-btn[aria-expanded="true"] .explore-arrow { display: inline-block; transform: rotate(180deg); }
+
+    /* The tools: hidden until Explore is tapped, then a 3-column tile grid */
+    .learn-bar { display: none; }
+    .learn-bar.open {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        max-width: 420px;
+        margin: 10px auto 0;
+        padding: 10px;
+        border-radius: 14px;
+        background: rgba(10, 16, 40, 0.85);
+        border: 1px solid rgba(150, 190, 255, 0.3);
+    }
+    .learn-bar.open .btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        max-width: none;
+        min-height: 74px;
+        padding: 8px 4px;
+        border-radius: 12px;
+        font-size: 11.5px;
+        line-height: 1.2;
+        white-space: normal;
+    }
+    .learn-bar .lb-full { display: none; }
+    .learn-bar .lb-icon { display: block; font-size: 24px; line-height: 1; }
+    .learn-bar .lb-short { display: block; }
+
+    /* The "seen from the top" note shows only after tapping ⓘ */
+    .view-note { display: none; }
+    body.show-note .view-note { display: block; margin-top: 8px; }
+}
+
+/* Phones: tighter sizes so all time controls fit on one row,
+   and keep the Explore button bright while open, focused or pressed */
+@media (max-width: 768px) {
+    .time-controls { gap: 5px; }
+    .time-controls .btn { min-width: 34px; height: 34px; padding: 2px 9px; font-size: 13.5px; }
+    .tc-label { font-size: 13px; gap: 3px; }
+    .tc-label input[type="date"] { font-size: 13px; padding: 2px 4px; height: 34px; }
+    .explore-btn:hover, .explore-btn:focus, .explore-btn:active, .explore-btn[aria-expanded="true"],
+    .note-btn:hover, .note-btn:focus, .note-btn:active, .note-btn[aria-expanded="true"] {
+        color: #fff;
+        border-color: rgb(255, 210, 90);
+        background: linear-gradient(135deg, rgba(60, 95, 190, 0.95), rgba(120, 70, 180, 0.95));
+        box-shadow: 0 0 10px rgba(255, 210, 90, 0.45);
+    }
+}
+
+/* Very narrow phones (360-400 px): a little tighter still */
+@media (max-width: 400px) {
+    .time-controls { gap: 4px; }
+    .time-controls .btn { min-width: 32px; padding: 2px 7px; font-size: 12.5px; }
+    .tc-label { font-size: 12px; }
+    .tc-label input[type="date"] { font-size: 12px; padding: 2px 2px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Feedback button at the bottom of the page                           */
+.feedback-wrap {
+    margin: 26px 0 18px;
+}
+.feedback-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 700;
+    /* Same look as the language button: dark navy, gold outline and glow */
+    color: rgb(255, 220, 120);
+    background: rgba(15, 25, 55, 0.88);
+    border: 2px solid rgb(255, 210, 90);
+    box-shadow: 0 0 12px rgba(255, 210, 90, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, color 0.15s;
+    position: relative;
+    z-index: 1;
+}
+.feedback-btn:hover {
+    transform: translateY(-2px);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 210, 90, 0.8);
+}
+.feedback-btn:active { transform: translateY(0) scale(0.98); }
+.feedback-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fb-icon { font-size: 20px; }
+
+/* Feedback form */
+.fb-header { margin-bottom: 6px; }
+.fb-badge {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    background: linear-gradient(135deg, #ffe27a, #ff8a2b);
+    box-shadow: 0 4px 16px rgba(255, 170, 50, 0.5);
+}
+.fb-intro { color: rgba(220, 230, 255, 0.9); margin-bottom: 4px; }
+.fb-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: start;
+    max-width: 520px;
+    margin: 0 auto;
+}
+.fb-label { font-weight: 600; color: rgb(255, 220, 120); margin-top: 6px; font-size: 13.5px; }
+.fb-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    border: 1px solid rgba(150, 190, 255, 0.5);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 15px;
+    color-scheme: dark;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.fb-input:focus {
+    outline: none;
+    border-color: rgb(255, 210, 90);
+    box-shadow: 0 0 0 3px rgba(255, 210, 90, 0.25);
+}
+.fb-message { resize: vertical; min-height: 110px; }
+.fb-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.fb-topic {
+    border-radius: 999px;
+    border: 1px solid rgba(150, 190, 255, 0.5);
+    background: rgba(20, 32, 70, 0.72);
+    color: #eaf1ff;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.fb-topic.active {
+    border-color: rgb(255, 210, 90);
+    background: rgba(255, 210, 90, 0.2);
+    color: rgb(255, 225, 140);
+    font-weight: 600;
+}
+.fb-error { color: #ff9b8f; min-height: 0; margin: 0; font-size: 13px; }
+.fb-error:empty { display: none; }
+.fb-send {
+    margin-top: 6px;
+    padding: 11px;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1b1300;
+    background: linear-gradient(135deg, #ffe27a, #ffb52e 55%, #ff8a2b);
+    box-shadow: 0 4px 16px rgba(255, 170, 50, 0.4);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+.fb-send:hover { transform: translateY(-1px); }
+.fb-direct {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    color: rgba(220, 230, 255, 0.85);
+}
+@media (max-width: 576px) {
+    .feedback-btn { font-size: 15px; padding: 11px 22px; }
 }
