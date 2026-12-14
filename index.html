@@ -1,54 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ps" dir="rtl" translate="no" class="notranslate">
 <head>
     <meta charset="UTF-8">
+    <!-- The app has its own language menu, so browsers should not offer to translate -->
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Solar System</title>
+    <link rel="icon" href="images/icon-192.png">
+    <title>Our Solar System in 8 Languages </title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <!-- Installable, works offline -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f1937">
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Interactive Solar System">
-    <meta property="og:description" content="Explore our solar system with this interactive model.">
-    <meta property="og:image" content="data/backgroundImage.png">
-    <meta property="og:url" content="https://abdullahamee.github.io/SolarSystem-Pashto/">
+    <meta property="og:title" content="زموږ شمسی نظام">
+    <meta property="og:description" content="لمر او سیارې د هغوی په ریښتیني ځای او حرکت سره په درې بعدي ماډل کې وګورئ">
+    <meta property="og:image" content="https://mapsandmathacademy.com/SolarSystem/data/backgroundImage.png">
+    <meta property="og:url" content="https://mapsandmathacademy.com/SolarSystem/">
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+    <div class="lang-picker">
+        <label for="lang-select" aria-label="Language">🌐</label>
+        <select id="lang-select" title="Language / ژبه / زبان / اللغة">
+            <option value="ps">پښتو</option>
+            <option value="fa">دری</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="ur">اردو</option>
+            <option value="tr">Türkçe</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+        </select>
+    </div>
     <div class="container-fluid">
         <div class="row justify-content-center">
             <div class="col-12 text-center">
-                <h2 class="text-white">زموږ شمسی نظام</h2>
-                <p class="text-white">په یوه سیاره کلیک و کړئ ترڅو د هغې په هکله نور معلومات ولولی</p>
-            </div> 
+                <h2 class="text-white" data-i18n="heading">زموږ شمسی نظام</h2>
+                <p class="text-white" data-i18n="subtitle">په یوه سیاره کلیک و کړئ ترڅو د هغې په هکله نور معلومات ولولی</p>
+                <p class="sim-date"></p>
+                <div class="time-controls">
+                    <button type="button" id="tc-play" class="btn btn-sm btn-outline-light">⏸ ودرول</button>
+                    <button type="button" id="tc-slower" class="btn btn-sm btn-outline-light" data-i18n-title="slower">−</button>
+                    <span id="tc-speed" class="tc-speed"></span>
+                    <button type="button" id="tc-faster" class="btn btn-sm btn-outline-light" data-i18n-title="faster">+</button>
+                    <button type="button" id="tc-today" class="btn btn-sm btn-outline-warning" data-i18n="today">نن</button>
+                    <label class="tc-label"><span data-i18n="pickDate">نېټه وټاکئ:</span>
+                        <input type="date" id="tc-date" min="1800-01-01" max="2100-12-31">
+                    </label>
+                    <label class="tc-label">
+                        <input type="checkbox" id="tc-names" checked> <span data-i18n="names">نومونه</span>
+                    </label>
+                </div>
+                <!-- Phones: the learning tools fold into one "Explore" button; the note hides behind ⓘ -->
+                <div class="explore-row">
+                    <button type="button" class="btn explore-btn" id="explore-btn" aria-expanded="false" aria-controls="learn-bar">
+                        🧭 <span data-learn="btnExplore"></span> <span class="explore-arrow">▾</span>
+                    </button>
+                    <button type="button" class="btn note-btn" id="note-btn" aria-expanded="false" aria-label="Info">ⓘ</button>
+                </div>
+                <div class="learn-bar" id="learn-bar">
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="age" data-learn="btnAge" data-icon="⚖️"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="scale" data-learn="btnScale" data-icon="📏"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="quiz" data-learn="btnQuiz" data-icon="❓"></button>
+                    <a class="btn btn-sm btn-outline-info" href="worksheet.html" target="_blank" rel="noopener" data-learn="btnWorksheet" data-icon="📄"></a>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="sky" data-learn="btnSky" data-icon="🔭"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="eclipse" data-learn="btnEclipse" data-icon="🌘"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="compare" data-learn="btnCompare" data-icon="🆚"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="seasons" data-learn="btnSeasons" data-icon="🌍"></button>
+                    <button type="button" class="btn btn-sm btn-outline-info" data-panel="share" data-learn="btnShare" data-icon="🔗"></button>
+                </div>
+                <p class="view-note" data-i18n="viewNote">دا شمسی نظام له پورته (د لمر له شمالي لوري) ښودل شوی، له همدې امله ټولې سیارې د ساعت د ستنو په خلاف لوري ګرځي</p>
+            </div>
         </div>
         <div class="row">
             <div class="col-12">
                 <div class="solar-system">
-                    <div class="sun" data-name="لمر" data-details=" لمر زموږ د شمسی نظام په مرکز کې یو ستوری دی. دا له ځمکې څخه شاوخوا 150 ملیونه کیلومتره لرې دی، او دا زموږ د شمسی نظام یوازینی ستوری دی. د لمر د انرژۍ پرته به ځمکه کې ژوند امکان نه درلود - ټولی ۸ سیاری د لمر شاوخوا ګرځی "></div>
+                    <canvas class="well"></canvas>
+                    <div class="sun"></div>
                     <div class="orbit mercury-orbit">
-                        <div class="planet mercury" data-name="عطارد" data-details="عطارد د لمر ترټولو نږدې سیاره ده، او زموږ په شمسی نظام کې ترټولو کوچنۍ سیاره ده، د عطارد قطر 2,440 کیلومتره ده. د تودخی لوړو او ټیټو درجو له وجهی ، ژوندی موجوداتو لپاره خورا سخت دي چې ورسره موافقت وکړی. عطارد په 88 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی"></div>
+                        <div class="planet mercury"></div>
                     </div>
                     <div class="orbit venus-orbit">
-                        <div class="planet venus" data-name="زهره" data-details="زهره د لمر څخه دوهمه لری سیاره ده، او شپږمه لویه سیاره ده. د دې قطر 12,104 کیلومتره ده . دا یوه ډیره وچه سیاره ده چې د اوبو هیڅ ثبوت نلري، د سطحې تودوخه یی دومره ګرمه ده چې سرب ویلی کولی شی، او فضا یې دومره ګرمه ده چې د ځمکې په پر تله د هوا فشار 90 ځله ډیر دی. زهره په 225 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی"></div>
+                        <div class="planet venus"></div>
                     </div>
                     <div class="orbit earth-orbit">
-                        <div class="planet earth" data-name="ځمکه" data-details="یوازینی سیاره چې د ژوند لپاره پیژندل شوې. دا زموږ د کور سیاره هم بلل کیږي، او دا د لمر څخه دریمه لری سیاره ده، او پنځمه لویه سیاره ده. د دې قطر 12,760 کیلومتره دی. ځمکه په 365.25 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی"></div>
+                        <div class="planet earth"></div>
                     </div>
+                    <div class="planet moon"></div>
                     <div class="orbit mars-orbit">
-                        <div class="planet mars" data-name="مریخ" data-details="مریخ د لمر څخه څلورمه لری سیاره ده، او اوومه لویه سیاره ده. د دې قطر 3,390 کیلومتره دی. مریخ د ځمکې نیمایي اندازه ده، د کم اکسیجن، د ډیری سړی هوا او د اوبو د نه موجودیت له وجهی، پدی سیاره کی د ژوند امکانات نه لیدل کیږی. مریخ په 687 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی"></div>
+                        <div class="planet mars"></div>
                     </div>
                     <div class="orbit jupiter-orbit">
-                        <div class="planet jupiter" data-name="مشتري" data-details="مشتري د لمر څخه پنځمه لری سیاره ده، او زموږ په شمسی نظام کې ترټولو لویه سیاره ده، چې په مرکز کی یی لوی طوفان لیدل کیږی. مشتری د ګازو یوه غټه بلا ده چې په عمده توګه د هایدروجن او هیلیم څخه جوړ شوی ده، هیڅ جامده سطحه نلری. مشتری په 4333 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوي"></div>
+                        <div class="planet jupiter"></div>
                     </div>
                     <div class="orbit saturn-orbit">
-                        <div class="planet saturn" data-name="زحل" data-details="زحل د لمر څخه شپږمه لری سیاره ده او زموږ په شمسی نظام کې دوهمه لویه سیاره ده. زحل د زړه راښکونکي حلقو له وجهی نه هم مشهوره. دا هم د مشتری په څیر د هایدروجن او هیلیم څخه جوړه ده. زحل په 10759 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی"></div>
+                        <div class="planet saturn"></div>
                     </div>
                     <div class="orbit uranus-orbit">
-                        <div class="planet uranus" data-name="یورانوس" data-details="یورانوس د لمر څخه اوومه لری سیاره ده، او زموږ په شمسی نظام کې دریمه لویه سیاره ده. د دې قطر 51,118 کیلومتره، دا د یخ یوه غټه بلا ده چی ژیړ-نیلی رنګ لری. یا په بل عبارت، یورانوس د یخ او میتان له ګاز څخه جوړه شوی ده. یورانوس په 30687 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی"></div>
+                        <div class="planet uranus"></div>
                     </div>
                     <div class="orbit neptune-orbit">
-                        <div class="planet neptune" data-name="نیپتون" data-details="نیپتون زموږ په شمسی نظام کې اتمه او ترټولو لرې سیاره ده.او دا د موږ د شمسی نظام څلورمه لویه سیاره ده. په اتموسفیر کې یی د میتان ګاز له امله د ژور نیلي رنګ لپاره مشهوره ده. نیپتون په 60190 ورځو کې د لمر شاوخوا یو بشپړ مدار تکمیلوی "></div>
+                        <div class="planet neptune"></div>
                     </div>
+                    <!-- Dwarf planets and a comet -->
+                    <div class="planet pluto"></div>
+                    <div class="planet ceres"></div>
+                    <div class="planet halley"></div>
                 </div>
             </div>
         </div>
@@ -57,25 +115,48 @@
                 <span id="close-popup" class="close">&times;</span>
                 <h2 id="planet-name"></h2>
                 <p id="planet-details"></p>
+                <button type="button" id="popup-listen" class="btn btn-sm listen-btn" hidden>🔊</button>
+                <div id="planet-facts"></div>
+            </div>
+        </div>
+        <!-- Panel for the learning tools (age & weight, true scale, quiz) -->
+        <div id="learn-panel" class="popup">
+            <div class="popup-content learn-content">
+                <span id="learn-close" class="close">&times;</span>
+                <div id="learn-body"></div>
             </div>
         </div>
         <div class="row justify-content-center">
             <div class="col-12 text-center">
-                <h5 style="color: white;" class="footer">د شمسی نظام په هکله نور معلومات </h5>
-                <p style="color: white;">
-                    زموږ شمسی نظام اته سیارې لري : عطارد، زهره، ځمکه، مریخ، مشتري، زحل، یورانوس، او نیپتون  
-                    د نورو معلوماتو لپاره     
-                    <a href="https://science.nasa.gov/solar-system/planets/" target="_blank"><span class="anchortags">دلته</span></a> کلیک و کړی
-                    <br>
-                    <br>د معلوماتو سرچینه: <a href="https://www.nasa.gov/" target="_blank"><span class="anchortags">ناسا</span></a>
-                </p><br><br>
-                <p style="text-align: center; color: rgb(255, 255, 255); font-size: 15px;"> &copy;
-                    <script>document.write(new Date().getFullYear())</script> - عــــــبداللـه امــین 
+                <h5 style="color: white;" class="footer" data-i18n="footerTitle">د شمسی نظام په هکله نور معلومات</h5>
+                <p style="color: white;" data-i18n-html="footerBody"></p>
+                <!-- Feedback: opens a form; "Send" opens the visitor's email app -->
+                <div class="feedback-wrap">
+                    <button type="button" class="feedback-btn" data-panel="feedback">
+            
+                        <span data-learn="fbBtn">Send Feedback</span>
+                    </button>
+                </div>
+                <p style="text-align: center; color: rgb(255, 255, 255); font-size: 15px;">
+                    &copy; <span id="year"></span> - <span data-i18n="author">عــــــبداللـه امــین</span>
                 </p> <br>
+                <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
             </div>
         </div>
     </div>
     <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/i18n-learn.js"></script>
+    <script src="js/facts.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/gravity-well.js"></script>
+    <script src="js/learn.js"></script>
+    <script src="js/learn2.js"></script>
+    <script>
+        // Offline support (only on the website, not when opened as a file)
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
 </body>
 </html>
