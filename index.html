@@ -15,7 +15,12 @@
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="زموږ شمسی نظام">
     <meta property="og:description" content="لمر او سیارې د هغوی په ریښتیني ځای او حرکت سره په درې بعدي ماډل کې وګورئ">
-    <meta property="og:image" content="https://mapsandmathacademy.com/SolarSystem/data/backgroundImage.png">
+    <meta property="og:image" content="https://mapsandmathacademy.com/SolarSystem/data/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="twitter:image" content="https://mapsandmathacademy.com/SolarSystem/data/preview.jpg">
+    <meta name="description" content="Interactive 3D solar system with real planet positions, tonight's sky, eclipses and a quiz, in 8 languages: Pashto, Dari, English, Arabic, Urdu, Turkish, French and Spanish.">
     <meta property="og:url" content="https://mapsandmathacademy.com/SolarSystem/">
     <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -51,6 +56,7 @@
                     <label class="tc-label">
                         <input type="checkbox" id="tc-names" checked> <span data-i18n="names">نومونه</span>
                     </label>
+                    <button type="button" id="tc-view" class="btn btn-sm btn-outline-light"></button>
                 </div>
                 <!-- Phones: the learning tools fold into one "Explore" button; the note hides behind ⓘ -->
                 <div class="explore-row">
@@ -130,6 +136,7 @@
             <div class="col-12 text-center">
                 <h5 style="color: white;" class="footer" data-i18n="footerTitle">د شمسی نظام په هکله نور معلومات</h5>
                 <p style="color: white;" data-i18n-html="footerBody"></p>
+                <p class="img-credit" data-i18n="imgCredit">Planet images: NASA and other public sources</p>
                 <!-- Feedback: opens a form; "Send" opens the visitor's email app -->
                 <div class="feedback-wrap">
                     <button type="button" class="feedback-btn" data-panel="feedback">
