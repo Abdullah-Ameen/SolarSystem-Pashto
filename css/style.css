@@ -960,3 +960,13 @@ a{
 @media (max-width: 576px) {
     .feedback-btn { font-size: 15px; padding: 11px 22px; }
 }
+}
+
+/* Phones: bigger touch targets for the language menu and the Names checkbox */
+@media (max-width: 768px) {
+    .lang-picker select { min-height: 32px; }
+    .tc-label input[type="checkbox"] { width: 18px; height: 18px; }
+}
+
+/* Image credit line in the footer */
+.img-credit { color: rgba(200, 215, 240, 0.7); font-size: 12px; margin-top: -6px; }
