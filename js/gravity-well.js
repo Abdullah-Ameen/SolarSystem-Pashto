@@ -13,20 +13,32 @@ document.addEventListener('DOMContentLoaded', function () {
     const dateLabel = document.querySelector('.sim-date');
 
     // ---- Look of the well -------------------------------------------------
-    // Looking down from almost straight above keeps the Sun in the centre of
-    // the orbits; strong perspective makes the well still visibly sink.
-    const TILT = 22 * Math.PI / 180;   // camera angle, 0 = looking straight down
-    const COS = Math.cos(TILT);
-    const SIN = Math.sin(TILT);
-    const DEPTH = 170;                 // how deep the Sun sinks
-    const SOFT = 110;                  // how wide the bottom of the well is (wide = inner orbits ring the Sun)
+    // Two camera views (switched with the #tc-view button, remembered):
+    //  top  - almost straight above; the Sun sits in the centre of the orbits
+    //  side - from the side, looking up a funnel: the Sun at the bottom and each
+    //         planet higher up the wall the farther it is from the Sun
+    const VIEWS = {
+        top:  { tilt: 22, camera: 900, well: r => -170 * 110 / Math.sqrt(r * r + 110 * 110) },
+        side: { tilt: 64, camera: 1400, well: r => -340 * Math.pow(Math.max(0, 1 - r / 440), 1.6) }
+    };
+    let view = 'top';                          // the page opens in top view
+    try { if (VIEWS[localStorage.getItem('solar-view')]) view = localStorage.getItem('solar-view'); } catch (e) { /* ignore */ }
+    let TILT, COS, SIN, CAMERA, wellZ;
+    function useView(name) {
+        view = name;
+        const v = VIEWS[name];
+        TILT = v.tilt * Math.PI / 180;               // 0 = looking straight down
+        COS = Math.cos(TILT);
+        SIN = Math.sin(TILT);
+        CAMERA = v.camera;                           // perspective distance
+        wellZ = v.well;                              // height of the sheet at distance r
+    }
+    useView(view);
+    const SUN_NEST_R = 62;             // side view: funnel radius (px) where the Sun's centre sits
     const RIM = 430;                   // outer edge of the sheet (px)
-    const CAMERA = 900;                // perspective distance (smaller = stronger depth)
     const SUN_SHIFT_X = -5;            // nudge the Sun left (west) in px; 0 = exact centre of the well
     const FIT_R = 418;                 // fit the screen to this radius (just past Pluto's orbit)
     const MAX_SCALE = 1.35;            // how big it may grow on large screens
-
-    const wellZ = r => -DEPTH * SOFT / Math.sqrt(r * r + SOFT * SOFT);
 
     // ---- Real orbits ------------------------------------------------------
     const J2000 = Date.UTC(2000, 0, 1, 12);
@@ -82,6 +94,21 @@ document.addEventListener('DOMContentLoaded', function () {
         anchorDays = simDays;
         setPlaying(false);
     });
+    // Top view <-> side (funnel) view; the button names the view it switches to
+    const viewBtn = document.getElementById('tc-view');
+    function showViewLabel() {
+        const l = T().learn || {};
+        viewBtn.textContent = view === 'side' ? (l.viewTop || 'Top view') : (l.viewSide || 'Side view');
+    }
+    viewBtn.addEventListener('click', () => {
+        useView(view === 'side' ? 'top' : 'side');
+        try { localStorage.setItem('solar-view', view); } catch (e) { /* ignore */ }
+        showViewLabel();
+        resize();
+    });
+    document.addEventListener('langchange', showViewLabel);
+    showViewLabel();
+
     namesBox.addEventListener('change', () => {
         system.classList.toggle('hide-names', !namesBox.checked);
     });
@@ -336,11 +363,12 @@ document.addEventListener('DOMContentLoaded', function () {
         let minX = 0, maxX = 0, minY = 0, maxY = 0;
         // Fit to Pluto's farthest point, not the faint outer edge of the sheet,
         // so the planets are as big as possible (only that edge gets trimmed)
-        ring(FIT_R).forEach(p => {
+        [...ring(FIT_R), onSheet(0, 0)].forEach(p => {     // rim and the Sun at the bottom
             minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
             minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
         });
         const TOP_ROOM = 60;                       // room for far-side planets
+        maxY += 55;                                // room under the Sun at the bottom
         // Use almost a full screen of height (the page scrolls a little), and
         // grow beyond the normal size on large screens; phones fit their width
         const room = window.innerHeight * 0.92;
@@ -394,7 +422,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (playing) simDays += dt * SPEEDS[speedIndex];
         const days = simDays;
 
-        const sunPos = onSheet(0, 0);                   // Sun centred on the bottom of the well
+        // Side view: the Sun rests inside the funnel like a ball in a cone (its
+        // centre where the funnel is about as wide as the Sun), not on the tip
+        const sunPos = view === 'side' ? project(0, 0, wellZ(SUN_NEST_R)) : onSheet(0, 0);
         sunPos.x += SUN_SHIFT_X * s;
         place(sun, sunPos, -50);
         let earthXYZ = null;

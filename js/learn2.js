@@ -357,9 +357,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             const lang = window.SolarI18n.lang;
             const subject = `Solar System app – ${FEEDBACK_TOPICS_EN[fbDraft.topic]} [${lang}]`;
-            const bodyText = `${fbDraft.message.trim()}\n\n` +
-                (fbDraft.name.trim() ? `— ${fbDraft.name.trim()}\n` : '') +
-                `\n(${f.types[fbDraft.topic]} · ${lang} · ${location.href.split('#')[0]})`;
+            // Just the message and (if given) the name; the subject already says
+            // the topic and language
+            const bodyText = fbDraft.message.trim() +
+                (fbDraft.name.trim() ? `\n\n— ${fbDraft.name.trim()}` : '');
             const mailto = `mailto:${FEEDBACK_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
             body.dataset.lastMailto = mailto;              // kept for testing
             window.location.href = mailto;

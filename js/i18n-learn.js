@@ -532,3 +532,20 @@
         note: 'Esto abre tu aplicación de correo con tu mensaje listo para enviar.',
         or: 'O escribe directamente a:', copy: 'Copiar', copied: '¡Copiado!', empty: 'Por favor, escribe un mensaje primero.' });
 })();
+
+// Camera view switch (top view / side "funnel" view)
+(function () {
+    const V = { ps: ['🔼 له پورته', '🌀 له څنګ'], fa: ['🔼 از بالا', '🌀 از پهلو'], en: ['🔼 Top view', '🌀 Side view'],
+        ar: ['🔼 من الأعلى', '🌀 من الجانب'], ur: ['🔼 اوپر سے', '🌀 پہلو سے'], tr: ['🔼 Üstten', '🌀 Yandan'],
+        fr: ['🔼 Vue de dessus', '🌀 Vue de côté'], es: ['🔼 Vista superior', '🌀 Vista lateral'] };
+    Object.keys(V).forEach(code => window.SolarI18n.extend(code, { learn: { viewTop: V[code][0], viewSide: V[code][1] } }));
+})();
+
+// Footer: image credit
+(function () {
+    const C = { ps: 'د سیارو انځورونه: ناسا او نورې عامې سرچینې', fa: 'تصاویر سیاره‌ها: ناسا و سایر منابع عمومی',
+        en: 'Planet images: NASA and other public sources', ar: 'صور الكواكب: ناسا ومصادر عامة أخرى',
+        ur: 'سیاروں کی تصاویر: ناسا اور دیگر عوامی ذرائع', tr: 'Gezegen görselleri: NASA ve diğer açık kaynaklar',
+        fr: 'Images des planètes : NASA et autres sources publiques', es: 'Imágenes de los planetas: NASA y otras fuentes públicas' };
+    Object.keys(C).forEach(code => window.SolarI18n.extend(code, { imgCredit: C[code] }));
+})();
